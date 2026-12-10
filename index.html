@@ -4,416 +4,234 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GUARDIX | Parent Dashboard</title>
+<title>GUARDIX | Parent Login</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
+*{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI,sans-serif}
+body{
+ min-height:100vh;background:#070b16;color:white;
+ display:flex;align-items:center;justify-content:center;padding:20px;
 }
-
-body {
-    background: #070b16;
-    color: #fff;
-    min-height: 100vh;
+.container{
+ width:100%;max-width:420px;background:#101a2c;
+ border:1px solid #253b58;border-radius:22px;padding:30px;
+ box-shadow:0 20px 70px #0008;
 }
-
-.sidebar {
-    width: 250px;
-    height: 100vh;
-    position: fixed;
-    background: #0d1424;
-    border-right: 1px solid #1d2940;
-    padding: 28px 20px;
+.logo{text-align:center;font-size:32px;font-weight:900;color:#38bdf8;letter-spacing:3px}
+.subtitle{text-align:center;color:#94a3b8;margin:8px 0 30px}
+h2{margin-bottom:20px}
+input{
+ width:100%;padding:15px;margin:9px 0;
+ background:#0b1424;border:1px solid #293b54;
+ border-radius:10px;color:white;outline:none;font-size:15px;
 }
-
-.logo {
-    font-size: 27px;
-    font-weight: 800;
-    color: #38bdf8;
-    letter-spacing: 2px;
-    margin-bottom: 45px;
+input:focus{border-color:#38bdf8}
+button{
+ width:100%;padding:14px;border:0;border-radius:10px;
+ background:#0284c7;color:white;font-weight:700;
+ font-size:15px;margin-top:12px;cursor:pointer;
 }
-
-.logo span {
-    color: white;
-}
-
-.menu a {
-    display: flex;
-    padding: 15px;
-    margin: 8px 0;
-    text-decoration: none;
-    color: #94a3b8;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.menu a:hover, .menu a.active {
-    background: #172c48;
-    color: #38bdf8;
-}
-
-.main {
-    margin-left: 250px;
-    padding: 35px;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 35px;
-    gap: 15px;
-}
-
-header h1 {
-    font-size: 27px;
-}
-
-header p {
-    color: #94a3b8;
-    margin-top: 7px;
-}
-
-.profile {
-    background: #142138;
-    padding: 12px 18px;
-    border-radius: 30px;
-    color: #38bdf8;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    margin-bottom: 30px;
-}
-
-.card {
-    background: linear-gradient(145deg, #121e33, #0d1525);
-    border: 1px solid #25334c;
-    border-radius: 18px;
-    padding: 23px;
-    transition: .3s;
-}
-
-.card:hover {
-    transform: translateY(-4px);
-    border-color: #38bdf8;
-}
-
-.card .icon {
-    font-size: 27px;
-}
-
-.card h2 {
-    margin-top: 17px;
-    font-size: 27px;
-}
-
-.card p {
-    color: #94a3b8;
-    font-size: 13px;
-    margin-top: 6px;
-}
-
-.section {
-    background: #101a2c;
-    border: 1px solid #25334c;
-    border-radius: 18px;
-    padding: 25px;
-    margin-bottom: 25px;
-}
-
-.section h2 {
-    margin-bottom: 20px;
-}
-
-.child {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    padding: 17px;
-    background: #17243a;
-    border-radius: 13px;
-    margin-bottom: 12px;
-}
-
-.child-info {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.avatar {
-    width: 45px;
-    height: 45px;
-    background: #173d60;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-size: 21px;
-}
-
-.child small {
-    color: #94a3b8;
-}
-
-.status {
-    color: #34d399;
-    font-size: 13px;
-}
-
-button {
-    background: #0284c7;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    padding: 12px 18px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: .3s;
-}
-
-button:hover {
-    background: #0369a1;
-}
-
-.actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.actions button {
-    background: #172c48;
-    border: 1px solid #294566;
-}
-
-.actions button:hover {
-    background: #075985;
-}
-
-footer {
-    color: #64748b;
-    text-align: center;
-    padding: 20px;
-    font-size: 12px;
-}
-
-@media(max-width:1000px) {
-    .cards {
-        grid-template-columns: repeat(2,1fr);
-    }
-}
-
-@media(max-width:650px) {
-    .sidebar {
-        position: relative;
-        width: 100%;
-        height: auto;
-        padding: 18px;
-    }
-
-    .logo {
-        margin-bottom: 15px;
-    }
-
-    .menu {
-        display: flex;
-        overflow-x: auto;
-        gap: 5px;
-    }
-
-    .menu a {
-        white-space: nowrap;
-        padding: 10px;
-    }
-
-    .main {
-        margin: 0;
-        padding: 20px;
-    }
-
-    header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .cards {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-    }
-
-    .card {
-        padding: 16px;
-    }
-
-    .child {
-        align-items: flex-start;
-    }
-}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:hover{background:#0369a1}
+.links{text-align:center;margin-top:22px;color:#94a3b8;font-size:14px}
+.links span{color:#38bdf8;cursor:pointer;margin-left:5px}
+#message{font-size:13px;text-align:center;margin-top:15px;line-height:1.5}
+.hidden{display:none}
+.small{text-align:center;color:#64748b;font-size:12px;margin-top:24px}
 </style>
 </head>
 
 <body>
 
-<aside class="sidebar">
-    <div class="logo">GUARD<span>IX</span></div>
+<div class="container">
+ <div class="logo">GUARDIX</div>
+ <div class="subtitle">SMART PARENTAL CONTROL</div>
 
-    <nav class="menu">
-        <a class="active" href="#">🏠 Dashboard</a>
-        <a href="#devices">📱 Devices</a>
-        <a href="#usage">⏱ Screen Time</a>
-        <a href="#actions">⚙ Controls</a>
-        <a href="#settings">🔔 Alerts</a>
-    </nav>
-</aside>
+ <div id="authSection">
 
-<main class="main">
+  <div id="loginBox">
+   <h2>Welcome Back 👋</h2>
+   <input id="loginEmail" type="email" placeholder="Parent Email">
+   <input id="loginPassword" type="password" placeholder="Password">
 
-<header>
-    <div>
-        <h1>Parent Dashboard 👋</h1>
-        <p>Welcome to your family's digital safety center.</p>
-    </div>
+   <button id="loginBtn" onclick="login()">Login</button>
 
-    <div class="profile">👤 Parent Account</div>
-</header>
+   <div class="links">
+    New Parent?
+    <span onclick="showSignup()">Create Account</span>
+    <br><br>
+    <span onclick="forgotPassword()">Forgot Password?</span>
+   </div>
+  </div>
 
-<div class="cards">
+  <div id="signupBox" class="hidden">
+   <h2>Create Parent Account</h2>
+   <input id="signupName" type="text" placeholder="Full Name">
+   <input id="signupEmail" type="email" placeholder="Email Address">
+   <input id="signupPassword" type="password" placeholder="Create Password">
 
-    <div class="card">
-        <div class="icon">👨‍👩‍👧</div>
-        <h2 id="children">0</h2>
-        <p>Connected Devices</p>
-    </div>
+   <button id="signupBtn" onclick="signup()">Create Account</button>
 
-    <div class="card">
-        <div class="icon">🟢</div>
-        <h2 id="online">0</h2>
-        <p>Online Devices</p>
-    </div>
+   <div class="links">
+    Already registered?
+    <span onclick="showLogin()">Login</span>
+   </div>
+  </div>
 
-    <div class="card">
-        <div class="icon">⏱️</div>
-        <h2>0h 00m</h2>
-        <p>Today's Screen Time</p>
-    </div>
+ </div>
 
-    <div class="card">
-        <div class="icon">🔔</div>
-        <h2>0</h2>
-        <p>New Alerts</p>
-    </div>
+ <div id="dashboard" class="hidden">
+  <h2>Welcome, <span id="parentName">Parent</span> 🎉</h2>
+  <p style="color:#94a3b8;margin:15px 0">
+   Your GUARDIX parent account is ready.
+  </p>
+  <button onclick="logout()">Logout</button>
+ </div>
 
+ <div id="message"></div>
+ <div class="small">GUARDIX © 2026 · Family Safety</div>
 </div>
 
-<section class="section" id="devices">
-    <h2>📱 Child Devices</h2>
+<script type="module">
 
-    <div id="childList">
-        <p style="color:#94a3b8">
-            No devices connected yet.
-        </p>
-    </div>
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
-    <br>
-    <button onclick="addDevice()">+ Add Child Device</button>
-</section>
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ sendPasswordResetEmail,
+ onAuthStateChanged,
+ signOut,
+ updateProfile
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-<section class="section" id="usage">
-    <h2>⏱ Screen Time Overview</h2>
-    <p style="color:#94a3b8">
-        Screen-time reports will appear here after a child device
-        is connected.
-    </p>
-</section>
+// YOUR FIREBASE CONFIG
+const firebaseConfig = {
+ apiKey: "AIzaSyCBDEagwWkKRYhR-NHF_mmosq_yKIinHd8",
+ authDomain: "guardix-parent-control.firebaseapp.com",
+ projectId: "guardix-parent-control",
+ storageBucket: "guardix-parent-control.firebasestorage.app",
+ messagingSenderId: "210578733646",
+ appId: "1:210578733646:web:9eec3ce0d0333bf629211f",
+ measurementId: "G-Y1Y9KV48KL"
+};
 
-<section class="section" id="actions">
-    <h2>⚙ Quick Controls</h2>
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
-    <div class="actions">
-        <button onclick="alert('Screen time settings coming soon')">
-            ⏱ Screen Time
-        </button>
+const $ = id => document.getElementById(id);
 
-        <button onclick="alert('App management coming soon')">
-            📱 App Management
-        </button>
-
-        <button onclick="alert('Device reports coming soon')">
-            📊 Reports
-        </button>
-
-        <button onclick="alert('Notification settings coming soon')">
-            🔔 Notifications
-        </button>
-    </div>
-</section>
-
-<section class="section" id="settings">
-    <h2>🔔 Recent Alerts</h2>
-    <p style="color:#94a3b8">No new alerts.</p>
-</section>
-
-<footer>
-    GUARDIX © 2026 | Smart Parental Control
-    <br><br>
-    Your Family. Your Safety.
-</footer>
-
-</main>
-
-<script>
-let devices = [];
-
-function addDevice() {
-    let name = prompt("Enter child device name:");
-
-    if (!name || !name.trim()) return;
-
-    devices.push(name.trim());
-
-    renderDevices();
+function message(text,color="#38bdf8"){
+ $("message").style.color=color;
+ $("message").textContent=text;
 }
 
-function renderDevices() {
-    document.getElementById("children").innerText =
-        devices.length;
+window.showSignup = () => {
+ $("loginBox").classList.add("hidden");
+ $("signupBox").classList.remove("hidden");
+ message("");
+};
 
-    document.getElementById("online").innerText = "0";
+window.showLogin = () => {
+ $("signupBox").classList.add("hidden");
+ $("loginBox").classList.remove("hidden");
+ message("");
+};
 
-    document.getElementById("childList").innerHTML =
-        devices.map((name, index) => `
-        <div class="child">
-            <div class="child-info">
-                <div class="avatar">📱</div>
-                <div>
-                    <strong>${escapeHTML(name)}</strong><br>
-                    <small>Device ${index + 1}</small>
-                </div>
-            </div>
-            <span class="status">Added locally</span>
-        </div>
-        `).join("");
-}
+window.signup = async () => {
+ const name=$("signupName").value.trim();
+ const email=$("signupEmail").value.trim();
+ const password=$("signupPassword").value;
 
-function escapeHTML(value) {
-    return value.replace(/[&<>"']/g, char => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-    })[char]);
-}
+ if(!name || !email || !password){
+  message("Please fill all fields.","#f87171");
+  return;
+ }
+
+ if(password.length<8){
+  message("Password must be at least 8 characters.","#f87171");
+  return;
+ }
+
+ $("signupBtn").disabled=true;
+ message("Creating your account...");
+
+ try{
+  const result=await createUserWithEmailAndPassword(
+   auth,email,password
+  );
+
+  await updateProfile(result.user,{displayName:name});
+  message("Account created successfully!","#34d399");
+
+ }catch(error){
+  message(error.message,"#f87171");
+ }finally{
+  $("signupBtn").disabled=false;
+ }
+};
+
+window.login = async () => {
+ const email=$("loginEmail").value.trim();
+ const password=$("loginPassword").value;
+
+ if(!email || !password){
+  message("Enter email and password.","#f87171");
+  return;
+ }
+
+ $("loginBtn").disabled=true;
+ message("Signing in...");
+
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+  message("Login successful!","#34d399");
+ }catch(error){
+  message(error.message,"#f87171");
+ }finally{
+  $("loginBtn").disabled=false;
+ }
+};
+
+window.forgotPassword = async () => {
+ const email=$("loginEmail").value.trim();
+
+ if(!email){
+  message("Enter your email address first.","#f87171");
+  return;
+ }
+
+ try{
+  await sendPasswordResetEmail(auth,email);
+  message("Password reset email sent!","#34d399");
+ }catch(error){
+  message(error.message,"#f87171");
+ }
+};
+
+window.logout = async () => {
+ try{
+  await signOut(auth);
+  message("Logged out successfully.");
+ }catch(error){
+  message(error.message,"#f87171");
+ }
+};
+
+onAuthStateChanged(auth,user=>{
+ if(user){
+  $("authSection").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("parentName").textContent=user.displayName || "Parent";
+ }else{
+  $("authSection").classList.remove("hidden");
+  $("dashboard").classList.add("hidden");
+ }
+});
+
 </script>
-
 </body>
 </html>
